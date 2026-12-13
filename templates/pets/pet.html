@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pet.name }} — Питомец{% endblock %}
+
+{% block content %}
+  <header>
+    <h1>Питомец</h1>
+    <div class="user">
+      {{ request.user.username }}
+      <form method="post" action="{% url 'logout' %}" class="inline">
+        {% csrf_token %}
+        <button type="submit" class="secondary">Выйти</button>
+      </form>
+    </div>
+  </header>
+
+  <h2>{{ pet.name }}</h2>
+  <p>Время: {{ pet.time_label }} ({{ pet.period }})</p>
+
+  <table class="stats">
+    <thead>
+      <tr>
+        <th>Показатель</th>
+        <th>Значение</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          Сон
+          <div class="bar"><span style="width: {{ pet.sleep }}%;"></span></div>
+        </td>
+        <td>{{ pet.sleep }}%</td>
+      </tr>
+      <tr>
+        <td>
+          Еда
+          <div class="bar"><span style="width: {{ pet.food }}%;"></span></div>
+        </td>
+        <td>{{ pet.food }}%</td>
+      </tr>
+      <tr>
+        <td>
+          Общение
+          <div class="bar"><span style="width: {{ pet.social }}%;"></span></div>
+        </td>
+        <td>{{ pet.social }}%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="actions">
+    <form method="post" action="{% url 'feed_pet' %}">
+      {% csrf_token %}
+      <button type="submit">Покормить</button>
+    </form>
+    <form method="post" action="{% url 'talk_pet' %}">
+      {% csrf_token %}
+      <button type="submit">Пообщаться</button>
+    </form>
+    <form method="post" action="{% url 'advance_time' %}">
+      {% csrf_token %}
+      <button type="submit">Пройти 1 час</button>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+site_name: Питомец
+site_description: Документация простого Django-сайта с питомцем
+site_author: django_for_test
+site_url: ""
+
+theme:
+  name: mkdocs
+  locale: ru
+
+nav:
+  - Главная: index.md
+  - Запуск: setup.md
+  - Игровая логика: gameplay.md
+  - Разработка: development.md
+
+docs_dir: docs
+site_dir: site
+
+# Плоские *.html — чтобы дока открывалась из архива Jenkins (file://)
+use_directory_urls: false
+plugins: []
+
+markdown_extensions:
+  - toc:
+      permalink: true

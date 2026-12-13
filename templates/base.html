@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Питомец{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font: 16px/1.45 Georgia, "Times New Roman", serif;
+      color: #111;
+      background: #fff;
+    }
+
+    .wrap {
+      max-width: 28rem;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 0.75rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: normal;
+    }
+
+    .user {
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.35rem;
+      font-weight: normal;
+    }
+
+    p { margin: 0 0 1rem; color: #444; }
+
+    .stats {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+    }
+
+    .stats th,
+    .stats td {
+      text-align: left;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #ddd;
+      font-weight: normal;
+    }
+
+    .stats td:last-child,
+    .stats th:last-child {
+      text-align: right;
+    }
+
+    .bar {
+      height: 8px;
+      background: #eee;
+      margin-top: 0.25rem;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      background: #333;
+    }
+
+    button {
+      font: inherit;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid #111;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #fff;
+      color: #111;
+    }
+
+    button:hover { opacity: 0.85; }
+
+    form.inline { display: inline; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.85rem;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      display: block;
+      width: 100%;
+      margin-top: 0.25rem;
+      padding: 0.4rem 0.5rem;
+      font: inherit;
+      border: 1px solid #999;
+    }
+
+    .error {
+      margin: 0 0 1rem;
+      color: #a00;
+    }
+
+    .hint {
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
