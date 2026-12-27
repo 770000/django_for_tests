@@ -4,7 +4,7 @@ set -e
 
 echo "Starting deployment..."
 
-cd /opt/students/student2/app
+cd /opt/students/student4/app
 
 git pull origin main
 
@@ -12,6 +12,6 @@ git pull origin main
 
 .venv/bin/python manage.py migrate
 
-sudo systemctl restart student2.service
+sudo systemctl restart student4.service
 
 echo "Deployment completed!"
