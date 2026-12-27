@@ -52,7 +52,7 @@ pipeline {
                         sshpass -e ssh \
                             -o StrictHostKeyChecking=yes \
                             "$SSH_USER@148.253.209.181" \
-                            "cd /opt/students/student3/app && ./deploy.sh"
+                            "cd /opt/students/student4/app && ./deploy.sh"
                     '''
                 }
             }
